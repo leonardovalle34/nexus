@@ -1,61 +1,29 @@
-export default function Footer() {
-  const ano = new Date().getFullYear();
+import Link from "next/link";
+import LogoMark from "./LogoMark";
+import { LINKEDIN_URL, WA_LABEL, WA_URL } from "@/lib/site";
 
+export default function Footer() {
   return (
-    <footer
-      style={{
-        padding: "28px 24px",
-        borderTop: "0.5px solid rgba(255,255,255,0.07)",
-      }}
-    >
-      <div
-        className="nx-container"
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          flexWrap: "wrap",
-          gap: 12,
-        }}
-      >
-        <a
-          href="/"
-          style={{
-            fontSize: 20,
-            fontWeight: 800,
-            letterSpacing: "0.08em",
-            color: "#fff",
-            textDecoration: "none",
-          }}
-        >
-          NEXUS<span style={{ color: "#2d8cff" }}>.</span>
-        </a>
-        <p style={{ fontSize: 11, color: "rgba(255,255,255,0.25)" }}>
-          © {ano} Nexus Tecnologia · nexustecnologia.online
+    <footer className="footer">
+      <div className="wrap footer-inner">
+        <LogoMark />
+        <p>
+          <strong>Nexus Tecnologia</strong>
+          <br />
+          Joinville/SC
         </p>
-        <nav aria-label="Redes sociais" style={{ display: "flex", gap: 20 }}>
-          {[
-            //{ label: "Instagram", href: "#" },
-            {
-              label: "LinkedIn",
-              href: "https://www.linkedin.com/company/nexus-tecnologia-sc",
-            },
-            { label: "WhatsApp", href: "https://wa.me/5547997537883" },
-          ].map((l) => (
-            <a
-              key={l.label}
-              href={l.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{
-                fontSize: 11,
-                color: "rgba(255,255,255,0.35)",
-                textDecoration: "none",
-              }}
-            >
-              {l.label}
-            </a>
-          ))}
+        <p>
+          WhatsApp
+          <br />
+          <a href={WA_URL} target="_blank" rel="noopener noreferrer">
+            {WA_LABEL}
+          </a>
+        </p>
+        <nav aria-label="Rodapé">
+          <Link href="/blog">Blog</Link>
+          <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
+            LinkedIn
+          </a>
         </nav>
       </div>
     </footer>

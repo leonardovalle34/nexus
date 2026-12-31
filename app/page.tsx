@@ -1,52 +1,47 @@
-import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
-import Expertise from "@/components/Expertise";
-import Servicos from "@/components/Servicos";
-import Portfolio from "@/components/Portfolio";
-import Parceiros from "@/components/Parceiros";
-import Sobre from "@/components/Sobre";
-import Contato from "@/components/Contato";
 import Footer from "@/components/Footer";
-import Divider from "@/components/Divider";
-import ParticlesBackground from "@/components/ParticlesBackground";
+import Hero from "@/components/Hero";
+import Navbar from "@/components/Navbar";
+import Nichos from "@/components/Nichos";
+import Produtos from "@/components/Produtos";
+import WhiteLabel from "@/components/WhiteLabel";
+import { LINKEDIN_URL, SITE_URL } from "@/lib/site";
+
+const produtos = [
+  "Revenue AI",
+  "Agente de IA no WhatsApp",
+  "BI & Dados",
+  "Dados sob Controle",
+  "Dados Seguros",
+  "Automação n8n + IA",
+  "Auditoria de Dados & IA",
+  "Sites e apps sob medida",
+];
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   name: "Nexus Tecnologia",
   description:
-    "Agência digital especializada em criação de sites, apps sob medida, gestão de redes sociais, SEO e Google Minha Empresa.",
-  url: "https://nexustecnologia.online",
+    "Produtos de tecnologia e IA para empresas que querem vender mais e operar com menos trabalho manual, com os dados organizados e protegidos.",
+  url: SITE_URL,
+  image: `${SITE_URL}/og-image.png`,
   email: "nexustecnologia@proton.me",
-  telephone: "+5547997537883",
+  telephone: "+5547999365204",
+  sameAs: [LINKEDIN_URL],
   address: {
     "@type": "PostalAddress",
-    addressCountry: "BR",
+    addressLocality: "Joinville",
     addressRegion: "SC",
+    addressCountry: "BR",
   },
-  serviceArea: { "@type": "Country", name: "Brasil" },
+  areaServed: { "@type": "Country", name: "Brasil" },
   hasOfferCatalog: {
     "@type": "OfferCatalog",
-    name: "Serviços Digitais",
-    itemListElement: [
-      {
-        "@type": "Offer",
-        itemOffered: { "@type": "Service", name: "Criação de site" },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: { "@type": "Service", name: "App sob medida" },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: { "@type": "Service", name: "Gestão de redes sociais" },
-      },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "SEO" } },
-      {
-        "@type": "Offer",
-        itemOffered: { "@type": "Service", name: "Google Minha Empresa" },
-      },
-    ],
+    name: "Produtos",
+    itemListElement: produtos.map((name) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name },
+    })),
   },
 };
 
@@ -57,26 +52,14 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <ParticlesBackground />
-      <div style={{ position: "relative", zIndex: 1 }}>
-        <Navbar />
-        <main>
-          <Hero />
-          <Divider />
-          <Expertise />
-          <Divider />
-          <Servicos />
-          <Divider />
-          <Portfolio />
-          <Divider />
-          <Parceiros />
-          <Divider />
-          <Sobre />
-          <Divider />
-          <Contato />
-        </main>
-        <Footer />
-      </div>
+      <Navbar />
+      <main id="conteudo">
+        <Hero />
+        <Produtos />
+        <Nichos />
+        <WhiteLabel />
+      </main>
+      <Footer />
     </>
   );
 }
