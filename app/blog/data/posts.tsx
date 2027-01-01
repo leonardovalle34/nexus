@@ -6,11 +6,14 @@ export type Post = {
   tags: string[]
   readingTime: string
   content: React.ReactNode
+  produto?: { nome: string; href: string }
 }
 
 import React from 'react'
+import { postsProdutos } from './produtos'
 
 export const posts: Omit<Post, 'content'>[] = [
+  ...postsProdutos,
   {
     slug: 'por-que-sua-empresa-precisa-de-um-site',
     title: 'Por que sua empresa precisa de um site profissional em 2025',
@@ -252,7 +255,9 @@ export const postContents: Record<string, React.ReactNode> = {
   ),
 }
 
-export function getPostBySlug(slug: string) {
+export function getPostBySlug(slug: string): Post | null {
+  const novo = postsProdutos.find(p => p.slug === slug)
+  if (novo) return novo
   const meta = posts.find(p => p.slug === slug)
   if (!meta) return null
   return { ...meta, content: postContents[slug] }
