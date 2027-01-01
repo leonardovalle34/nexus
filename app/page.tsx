@@ -26,7 +26,7 @@ const jsonLd = {
   url: SITE_URL,
   image: `${SITE_URL}/og-image.png`,
   email: "nexustecnologia@proton.me",
-  telephone: "+5547999365204",
+  telephone: "+5547997537883",
   sameAs: [LINKEDIN_URL],
   address: {
     "@type": "PostalAddress",
